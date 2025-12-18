@@ -1,0 +1,265 @@
+/* ====================
+   THEME: CLEAN MINIMALIST (SAGE & SLATE)
+   ==================== */
+:root {
+  --bg-color: #f8f9fa;
+  --card-bg: #ffffff;
+  --text-main: #2c3e50;
+  --text-light: #95a5a6;
+  --accent: #588157;
+  --bg-hover: #edf2ed; /* Made this lighter so text is readable */
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-main);
+  padding-bottom: 60px;
+}
+.shop-logo {
+  max-height: 70px; /* Adjust this number to make the logo bigger/smaller */
+  width: auto;
+  object-fit: fill;
+}
+.tab-logo {
+  max-height: 100px;
+  width: auto;
+  object-fit: fill;
+}
+/* HEADER */
+header {
+  background: var(--card-bg);
+  padding: 20px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+h1#shopName {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-main);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.lang-box {
+  display: flex;
+  gap: 5px;
+}
+
+.lang-box button {
+  background: transparent;
+  border: 1px solid #e0e0e0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.lang-box button:hover,
+.lang-box button:active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* HEADINGS */
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: var(--text-main);
+  padding-left: 5px;
+}
+
+/* SECTIONS */
+.top-picks,
+.categories,
+.menu-list {
+  padding: 20px;
+  background-color: var(--bg-color);
+}
+
+/* TOP PICKS */
+.top-items {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding-bottom: 15px;
+  padding-left: 5px;
+}
+
+.top-items::-webkit-scrollbar {
+  display: none;
+}
+
+.item-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 10px;
+  min-width: 180px; /* Made slightly wider to fit big image */
+  box-shadow: var(--shadow);
+  border: 1px solid #f0f0f0;
+  transition: transform 0.2s;
+}
+.top-items .item-card:hover {
+  transform: translateY(-3px);
+  background: var(--bg-hover);
+}
+
+/* --- IMAGE STYLES --- */
+
+/* 1. Default Image Style (Used for Top Picks) */
+.item-img {
+  width: 100%; /* Forces image to stretch full width of card */
+  height: 160px; /* Fixed height for uniformity */
+  object-fit: cover; /* Crops image nicely to fill the box */
+  border-radius: 8px;
+  margin-bottom: 10px;
+  display: block; /* Removes tiny gaps */
+}
+
+.info h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 5px 0;
+  color: var(--text-main);
+}
+
+.price {
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.price small {
+  color: var(--text-light);
+  font-weight: normal;
+}
+
+/* CATEGORIES */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.category-card {
+  background: var(--card-bg);
+  padding: 15px 10px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid #f0f0f0;
+  transition: 0.2s;
+}
+
+.category-card p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 8px;
+  color: var(--text-main);
+}
+
+.category-card:hover {
+  transform: translateY(-3px);
+  background: var(--bg-hover);
+}
+
+.cat-icon {
+  width: 40px;
+  height: 40px;
+  opacity: 0.8;
+}
+
+/* MENU LIST ITEMS */
+.menu-list .item-card {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start; /* Aligns items to top so text doesn't center awkwardly if description is long */
+  gap: 15px;
+  margin-bottom: 15px;
+  padding: 15px; /* Added padding inside card */
+  border: none;
+  box-shadow: 0 1px 0 #f0f0f0;
+  border-radius: 12px;
+}
+
+/* 2. Specific Image Style for Menu List (Big Squares) */
+.menu-list .item-img {
+  width: 110px; /* Much bigger width */
+  height: 110px; /* Much bigger height */
+  min-width: 110px; /* Prevents squishing on small phones */
+  margin-bottom: 0;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.menu-list .item-card:hover {
+  transform: translateY(-3px);
+  background: var(--bg-hover);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  background: white;
+  margin-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.social {
+  margin-top: 15px;
+}
+
+.social-btn {
+  color: var(--text-main);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 12px;
+  margin: 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.social-btn:hover {
+  color: var(--accent);
+}
+
+/* ====================
+   DEVELOPER CREDIT
+   ==================== */
+.developer-credit {
+  margin-top: 30px;           /* Space between Cafe socials and your name */
+  padding-top: 15px;          /* Space inside the divider */
+  border-top: 1px solid rgba(0,0,0,0.1); /* Subtle divider line */
+  font-size: 11px;            /* Keep it small and unobtrusive */
+  color: var(--text-light);   /* Use the theme's light text color */
+}
+
+.developer-credit a {
+  color: var(--text-main);    /* Make your name slightly darker */
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.developer-credit a:hover {
+  color: var(--accent);       /* Turn green/theme color on hover */
+  text-decoration: underline;
+}
